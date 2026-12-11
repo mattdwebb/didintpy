@@ -122,4 +122,4 @@ estimator as well as the software revision used.
 
 ## Current upstream compatibility
 
-The December 2026 audit verifies ATT and complete cluster-jackknife agreement with Eric Jamieson’s published DiDInt.jl v0.11.0. His newer, unreleased main branch changes the common-adoption estimator to use all pre-treatment periods; this package retains the documented last-pre-period definition. [Comparison settings, evidence, and the distinction](COMPARATOR_VERSION.md).
+Common adoption now matches Eric Jamieson’s DiDInt.jl 0.12.0 development calculation: a weighted state-year regression uses all pre-treatment periods, with treated-population standardization for integrated covariates. Staggered-adoption jackknives retain the original aggregation if a cohort disappears. [Definition, deletion rules, and independent numerical checks](COMPARATOR_VERSION.md).

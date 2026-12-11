@@ -9,9 +9,17 @@
   "seed": 20261211,
   "sha256": {
     "common.csv": "4d16cf0929d42b050fe55570c1e65b2e8a11ef643ee6e897a41a5baf82ce6e0f",
+    "common_assignments.csv": "cc542e402a76aa779609c46c4ce38027f71d93ac177bcee45fad2513f591f89e",
+    "common_ri.csv": "916523b4303a61971a4cb279911d67a5b92cd404cc7f2240f02f34d192862842",
+    "common_ri_summary.csv": "fc5188260ddc66ecced210172c6ac7ad92c5d578eb72d575e57a3ea4b4ae8a9d",
+    "common_sparse.csv": "08b74b714753e848d8cb832de9cc2a923447441b365bccb76b534170b3672ae5",
     "development.csv": "6da70a545d1479639af4e58a2f3fbcb1ff0bbf97e43381166229c5a96cabdfd9",
+    "internal_jackknife.csv": "a56b09c4b56fa74e2d02437be148805a9baa6635f2e31040c38e0d765c0c50a9",
     "release.csv": "28e358c12cd00c48776447241efa8347c18f3054eb1fa26798e3877e259cb44d",
     "single_cohorts.csv": "576b369c3662fa16f68ef0489b8072215219ea60d75f69a21cf3f3c4cdf8663e",
     "staggered.csv": "44b83f4c9ff0aff258948305d4c6687070d94965e6375e006c3cb7cbe23af4c6"
-  }
+  },
+  "current_definition": "Development 0.12.0 common adoption; all pre periods; original adoption retained inside jackknife",
+  "internal_deletions": "Captured inputs to the pinned upstream jackknife_se_pval; no estimator/deletion logic modified",
+  "ri_calibration": "Upstream coefficient draws only; suite inclusive-tail plus-one rule, not upstream small-support smoothing"
 }

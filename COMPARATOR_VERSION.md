@@ -1,38 +1,63 @@
-# Upstream DID-INT verification (11 December 2026)
+# Current upstream DID-INT agreement
 
-The fast implementation was executed against Eric Jamieson's current published
-`DiDInt.jl` **v0.11.0**, commit `fdaa0b78aec8ea757991c3135070345727f37fc6`.
-ATT estimates and complete mean-centered delete-region jackknife standard errors
-agree to numerical precision on the new fixtures. The test covers common adoption,
-staggered adoption, singleton cohorts, unequal cell counts, and specifications with
-and without two covariates. All 54 full-sample and physical deletion estimates are
-checked. These fixtures use `ccc="int"`, `agg="sgt"`, `weighting="both"`, never-treated
-controls, and a fully re-estimated jackknife (`truejack=true`).
+The default common-adoption calculation now matches Eric Jamieson's DiDInt.jl
+development version 0.12.0, commit
+`a90db9636e1e55d8f4f4a82d63259035e11015d2` (verified 11 December 2026).
+When all treated states adopt together, one regression of state-year first-stage
+outcomes on state effects, year effects, and treatment uses all available periods,
+weighted by state-year observation counts.
 
-Current upstream `main`, commit `a90db9636e1e55d8f4f4a82d63259035e11015d2`, identifies
-itself as **0.12.0**, but that version is not a published release at the audit date.
-It changes common adoption to one weighted region/time fixed-effect regression
-using all pre-treatment periods. The fast implementation retains its documented
-last-pre-period comparison. Therefore it agrees with the development branch on
-staggered adoption, but **does not implement its new common-adoption definition**.
-For example, the no-covariate common-adoption fixture gives -1.8473486749 in the
-fast/released definition and -1.9609142968 under the development definition
-(see the CSV files for full precision).
+With integrated covariates, each treated post-treatment cell is evaluated at its
+own covariate mean. A treated state's pre-treatment cells use its weighted
+post-treatment mean; control post-treatment cells use the treated mean in that
+period, and control pre-treatment cells use the pooled treated post-treatment
+mean. These values are recomputed under every assignment and deletion.
 
-A physical deletion that leaves one cohort causes a fresh upstream 0.12.0 call
-to use the common-adoption regression. Upstream's internal staggered-adoption
-jackknife retains the staggered aggregation on its surviving terms. Those are
-different comparisons; the recorded internal jackknife agrees with the fast
-jackknife. All required deletion estimates must remain available in the fast
-implementation. No deletion is discarded merely because a cohort disappears.
+Staggered adoption retains the supported ATT(s,t) aggregation. Jackknife deletions
+retain the originating analysis rule: if a staggered cohort disappears, the
+surviving terms and weights are recomputed within that aggregation. A fresh call
+on that reduced, single-cohort dataset automatically selects common adoption.
+For an external deletion runner, `adoption="staggered"` (Stata:
+`adoption(staggered)`) explicitly retains the parent rule. The suite does this
+automatically. The jackknife still requires all G deletions, uses mean-deletion
+centering and t(G-1), and fails explicitly when a required estimate is unavailable.
 
-The new records are in `tests/fixtures/upstream_20261211/`, including source commits,
-settings, and checksums. This is numerical validation of the listed specifications,
-not validation of every upstream option, analytic covariance, or RI calibration.
-Public suite RI retains its own documented plus-one/tie conventions; upstream's
-small-support kernel calibration is not being substituted.
+Common adoption reports a regression coefficient and regression-cell information;
+it does not manufacture ATT(s,t) subaggregates. Underidentified standardization
+or an absorbed treatment indicator fails explicitly. The regression is evaluated
+through a period-sized normal-equation system after eliminating state effects;
+it does not build a dense dummy matrix with one column per state.
 
-Historical comparisons to `ff3d91714d48f6b97c6df4c28de52c07abe22647` remain historical.
-No estimator definition was changed in this verification update.
+## Verification
 
-For independent regeneration, use an isolated Julia project with CSV, DataFrames, and the pinned DiDInt checkout, then run `julia --project=<project> tests/generate_upstream_oracle.jl release` (v0.11.0) or `main` (the pinned development checkout). Generated CCC tables are written separately from the frozen reference files.
+Independent references execute the pinned official Julia code. The 54 physical
+full/deleted samples verify common adoption, staggered adoption, and singleton
+cohorts with and without covariates. Internal upstream deletion vectors are also
+captured directly, avoiding confusion between a jackknife deletion and a fresh
+single-cohort analysis. These include incomplete common-adoption grids and all
+eight deletions. Shared reference assignments verify assignment-specific
+standardization and coefficient-RI hit counts.
+
+The numerical regressions use synthetic fixtures under
+`tests/fixtures/upstream_20261211/`; `PROVENANCE.json` records the source and file
+hashes. `internal_jackknife.csv` contains 99 full/deletion rows (72 integrated
+cases checked in every language and 27 extra R CCC cases). R additionally checks
+72 physical full/deletion cases across its four supported CCC restrictions.
+All ATT and jackknife-SE comparisons use an absolute tolerance of 2e-11.
+
+`tests/generate_common_oracle.jl` regenerates the new internal-deletion and
+shared-assignment references with the pinned Julia package installed in an
+isolated project. It records the inputs to the official SE routine without
+changing estimator, deletion, or filtering calculations. Generated files are
+separate from the frozen fixtures.
+
+The published v0.11.0 reference remains in `release.csv` as historical evidence.
+Common-adoption results intentionally differ from that release: for example,
+the no-covariate common fixture changes from -1.8473486749 to -1.9609142968.
+Staggered estimates retain their previous definition.
+
+Native analytic aggregate SEs remain unsupported in the fast adapter. The suite
+retains its inclusive-tail, plus-one RI calibration; no agreement with upstream's
+small-support kernel p-values is claimed. The verified interfaces retain
+never-treated controls, unweighted microdata, and their existing supported CCC
+specifications. Broader upstream options are not implied.

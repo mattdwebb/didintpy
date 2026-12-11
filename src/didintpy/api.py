@@ -6,10 +6,13 @@ from ._inference import InferenceMixin,InferenceError
 
 class Design(InferenceMixin):
     kind='didint'
-    def __init__(self,data,*,outcome,cluster,time,assignment,covariates=(),jackknife_support='changing'):
+    def __init__(self,data,*,outcome,cluster,time,assignment,covariates=(),jackknife_support='changing',adoption='auto'):
         if jackknife_support not in ('changing','fixed'):
             raise ValueError("jackknife_support must be 'changing' or 'fixed'")
         self.jackknife_support=jackknife_support
+        if adoption not in ('auto','common','staggered'):
+            raise ValueError("adoption must be auto, common, or staggered")
+        self.adoption=adoption
         self.outcome=outcome;self.cluster=cluster;self.time=time;self.covariates=list(covariates)
         columns=list(dict.fromkeys([outcome,cluster,time,*self.covariates]))
         self.data=data[columns].copy().reset_index(drop=True)
@@ -47,7 +50,7 @@ class Design(InferenceMixin):
     def _subtract(self,value):
         data=self.data.copy();D=(self.assignment[self._rowstate]>0)&(self.data[self.time].to_numpy()>=self.assignment[self._rowstate])
         data[self.outcome]-=value*D
-        return type(self)(data,outcome=self.outcome,cluster=self.cluster,time=self.time,assignment=self.assignment,covariates=self.covariates,jackknife_support=self.jackknife_support)
+        return type(self)(data,outcome=self.outcome,cluster=self.cluster,time=self.time,assignment=self.assignment,covariates=self.covariates,jackknife_support=self.jackknife_support,adoption=self.adoption)
 
     def _estimate(self,a,engine,omit,procedure,observed):
         if procedure=='add' and self.kind!='twfe':raise NotImplementedError('Add placebo is intentionally unsupported for this estimator; use Replace or Subtract')
@@ -57,6 +60,13 @@ class Design(InferenceMixin):
         if not np.any(active&(a>0)):raise InferenceError('undefined_estimand','no treated cohort remains')
         if self.jackknife_support=='fixed' and any(not np.any(active&(a==g)) for g in np.unique(a[a>0])):
             raise InferenceError('undefined_estimand','deletion removes a cohort')
+        # Classify before omission: a staggered jackknife keeps its original
+        # aggregation when only one treated cohort survives, as upstream does.
+        common = self.adoption == 'common' or (self.adoption == 'auto' and len(np.unique(a[a>0])) == 1)
+        if self.kind == 'didint' and common:
+            from ._common_adoption import common_effect
+            return common_effect(self, a, active, cache=(engine == 'fast'))
+        self.last_adoption='staggered'
         return local_effects(self, a, active, cache=(engine == "fast"))
 
     def _regression(self,a,omit,procedure,observed):

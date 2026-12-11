@@ -1,11 +1,13 @@
 {
   "date": "2026-12-11",
-  "language": "python",
-  "suite_changes": "upstream validation; no estimator definition changes",
-  "maximum_absolute_gaps": {
-    "estimate": 2.886579864025407e-15,
-    "jackknife_se": 6.661338147750939e-16
-  },
-  "execution": "Local native interpreter, including licensed Stata where applicable. GitHub CI is reported separately.",
-  "known_limits": "Unreleased DID-INT 0.12.0 common-adoption definition is not implemented; see COMPARATOR_VERSION.md"
+  "current_source": "a90db9636e1e55d8f4f4a82d63259035e11015d2",
+  "changes": "Common adoption now uses the upstream all-period regression; staggered deletion rule retained",
+  "absolute_tolerance": 2e-11,
+  "physical_integrated_cases": 54,
+  "internal_integrated_cases": 72,
+  "internal_additional_ccc_cases": 0,
+  "physical_ccc_cases": 0,
+  "shared_reference_assignment_statistics": 38,
+  "native_analytic_aggregate_covariance": "unsupported",
+  "ri_rule": "suite inclusive absolute tail plus one; upstream kernel p-values not imported"
 }

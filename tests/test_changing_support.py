@@ -20,7 +20,7 @@ class ChangingSupport(unittest.TestCase):
                       assignment=self.a if assignment is None else assignment,
                       covariates=covariates, **kw)
 
-    def test_all_deletions_equal_physical_refits(self):
+    def test_all_deletions_equal_physical_refits_with_original_adoption(self):
         for covs in ([], ['x']):
             d = self.make(covariates=covs)
             j = d.jackknife()
@@ -28,7 +28,8 @@ class ChangingSupport(unittest.TestCase):
             physical = []
             for s in range(6):
                 physical.append(self.make(self.data[self.data.s!=s],
-                    {k:v for k,v in self.a.items() if k!=s},covariates=covs).point())
+                    {k:v for k,v in self.a.items() if k!=s},covariates=covs,
+                    adoption='staggered').point())
             np.testing.assert_allclose(j['delete_estimates'],physical,atol=1e-12,rtol=0)
             se = np.sqrt(5/6*np.sum((physical-np.mean(physical))**2))
             self.assertAlmostEqual(j['standard_error'],se,12)
