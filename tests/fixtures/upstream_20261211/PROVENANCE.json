@@ -8,10 +8,10 @@
   "inference_scope": "ATT and mean-centered complete delete-region jackknife; nperm=1 only to minimize incidental RI work, not an RI validation",
   "seed": 20261211,
   "sha256": {
-    "common.csv": "acba7c1839dc4695231b03a4f45311876ea589114c8fad6ddcaf364d97e8948c",
+    "common.csv": "4d16cf0929d42b050fe55570c1e65b2e8a11ef643ee6e897a41a5baf82ce6e0f",
     "development.csv": "6da70a545d1479639af4e58a2f3fbcb1ff0bbf97e43381166229c5a96cabdfd9",
     "release.csv": "28e358c12cd00c48776447241efa8347c18f3054eb1fa26798e3877e259cb44d",
-    "single_cohorts.csv": "0cd98332ae494df46088a027f4f42e50d4d07e505631234ed8d6ec57dcd59e50",
-    "staggered.csv": "a39c76511ca3e532bdc6674f20a30f73898e07e26e0901cb2998180525684640"
+    "single_cohorts.csv": "576b369c3662fa16f68ef0489b8072215219ea60d75f69a21cf3f3c4cdf8663e",
+    "staggered.csv": "44b83f4c9ff0aff258948305d4c6687070d94965e6375e006c3cb7cbe23af4c6"
   }
 }
