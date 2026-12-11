@@ -119,3 +119,7 @@ python -m pytest -q
 The [MIT license](LICENSE) applies to this implementation; linked provenance
 notes identify external methods and validation software. Cite the underlying
 estimator as well as the software revision used.
+
+## Current upstream compatibility
+
+Common adoption now matches Eric Jamieson’s DiDInt.jl 0.12.0 development calculation: a weighted state-year regression uses all pre-treatment periods, with treated-population standardization for integrated covariates. Staggered-adoption jackknives retain the original aggregation if a cohort disappears. [Definition, deletion rules, and independent numerical checks](COMPARATOR_VERSION.md).

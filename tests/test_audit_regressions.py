@@ -27,9 +27,9 @@ def fixture(missing_level=False):
     return d
 
 
-def design(d, covs):
+def design(d, covs, **options):
     return Design(d,outcome='y',cluster='state',time='time',
-                  assignment={s: 3 if s < 3 else 0 for s in range(8)},covariates=covs)
+                  assignment={s: 3 if s < 3 else 0 for s in range(8)},covariates=covs,**options)
 
 
 class AuditRegressions(unittest.TestCase):
@@ -47,19 +47,24 @@ class AuditRegressions(unittest.TestCase):
         self.assertEqual(result['estimator_variant'],'legacy_intercept')
         self.assertFalse(result['target_standardized'])
 
-    def test_missing_category_excludes_only_ineligible_control(self):
+    def test_staggered_survivor_excludes_only_ineligible_control(self):
         data=fixture(True)
         values=[]
         for reference in range(3):
             covs=['x']+[f'd{k}' for k in range(3) if k!=reference]
-            fit=design(data,covs)
+            # This is the surviving-cohort calculation of a staggered design.
+            fit=design(data,covs,adoption='staggered')
             values.append(fit.point())
             self.assertTrue(all(cell[2]==4 for cell in fit.last_support))
             sample=data.loc[data.state!=5]
             check=Design(sample,outcome='y',cluster='state',time='time',covariates=covs,
-                         assignment={s:3 if s<3 else 0 for s in sample.state.unique()})
+                         assignment={s:3 if s<3 else 0 for s in sample.state.unique()},adoption='staggered')
             self.assertAlmostEqual(values[-1],check.point(),places=10)
         np.testing.assert_allclose(values,values[0],atol=1e-11,rtol=0)
+
+    def test_common_unidentified_standardization_is_not_silently_dropped(self):
+        with self.assertRaisesRegex(InferenceError,'standardization is unidentified'):
+            design(fixture(True),['x','d1','d2']).point()
 
     def test_full_rank_reference_and_location_invariance(self):
         d = fixture()

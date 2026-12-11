@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "current_source": "a90db9636e1e55d8f4f4a82d63259035e11015d2",
+  "changes": "Common adoption now uses the upstream all-period regression; staggered deletion rule retained",
+  "absolute_tolerance": 2e-11,
+  "physical_integrated_cases": 54,
+  "internal_integrated_cases": 72,
+  "internal_additional_ccc_cases": 0,
+  "physical_ccc_cases": 0,
+  "shared_reference_assignment_statistics": 38,
+  "native_analytic_aggregate_covariance": "unsupported",
+  "ri_rule": "suite inclusive absolute tail plus one; upstream kernel p-values not imported"
+}
