@@ -119,3 +119,7 @@ python -m pytest -q
 The [MIT license](LICENSE) applies to this implementation; linked provenance
 notes identify external methods and validation software. Cite the underlying
 estimator as well as the software revision used.
+
+## Current upstream compatibility
+
+The December 2026 audit verifies ATT and complete cluster-jackknife agreement with Eric Jamieson’s published DiDInt.jl v0.11.0. His newer, unreleased main branch changes the common-adoption estimator to use all pre-treatment periods; this package retains the documented last-pre-period definition. [Comparison settings, evidence, and the distinction](COMPARATOR_VERSION.md).

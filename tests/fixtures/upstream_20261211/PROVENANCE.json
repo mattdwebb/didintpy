@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/ebjamieson97/DiDInt.jl",
+  "published_tag": "v0.11.0",
+  "published_commit": "fdaa0b78aec8ea757991c3135070345727f37fc6",
+  "development_commit": "a90db9636e1e55d8f4f4a82d63259035e11015d2",
+  "development_version": "0.12.0 (unreleased)",
+  "settings": "ccc=int, agg=sgt, weighting=both, never controls, truejack=true; 54 physical full/deleted datasets",
+  "inference_scope": "ATT and mean-centered complete delete-region jackknife; nperm=1 only to minimize incidental RI work, not an RI validation",
+  "seed": 20261211,
+  "sha256": {
+    "common.csv": "acba7c1839dc4695231b03a4f45311876ea589114c8fad6ddcaf364d97e8948c",
+    "development.csv": "6da70a545d1479639af4e58a2f3fbcb1ff0bbf97e43381166229c5a96cabdfd9",
+    "release.csv": "28e358c12cd00c48776447241efa8347c18f3054eb1fa26798e3877e259cb44d",
+    "single_cohorts.csv": "0cd98332ae494df46088a027f4f42e50d4d07e505631234ed8d6ec57dcd59e50",
+    "staggered.csv": "a39c76511ca3e532bdc6674f20a30f73898e07e26e0901cb2998180525684640"
+  }
+}
